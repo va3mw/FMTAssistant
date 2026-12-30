@@ -1041,6 +1041,12 @@ function renderAbout(){
       <li>${link('https://github.com/va3mw/FMTAssistant/issues','Report a problem')}</li>
     </ul>
   </div>
+  <div class="card"><h2>Install</h2>
+    <div class="hint">FMT Assistant runs from wherever you saved it. If you like, it can also copy itself to Program Files, or just add shortcuts to this copy.</div>
+    <div class="row" style="margin-top:8px"><button id="btnInstall" onclick="setupAction('Install',this)">Install FMT Assistant</button>
+      <button onclick="setupAction('AddToTools',this)">Add to VA3MW Tools (Start menu)</button>
+      <button onclick="setupAction('AddToDesktop',this)">Add desktop shortcut</button></div>
+  </div>
   <div class="card"><h2>Credits</h2>
     <ul class="steps">
       <li>Procedure: <i>Measuring a Carrier Frequency with WSJT-X for the ARRL FMT</i>, VA3MW, October 2026.</li>
@@ -1050,6 +1056,12 @@ function renderAbout(){
   </div>
   </div></div>`;
   put('aboutPanel', h);
+  window.go.wailssetup.Setup.Available().then(ok=>{ const b=document.getElementById('btnInstall'); if(b) b.hidden=!ok });
+}
+async function setupAction(fn, btn){
+  btn.disabled=true;
+  try{ const m=await window.go.wailssetup.Setup[fn](); if(m) toast(m) }catch(e){ toast(String(e),true) }
+  btn.disabled=false;
 }
 // outcomeCard compares each answer with the published frequency, once the
 // ARRL has published the results and they've been typed in.

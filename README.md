@@ -27,7 +27,7 @@ are detail views you open when you want to look closer.
 
 **Step 1, Setup (once, a few days before):**
 
-1. Download `FMTAssistant.exe` from [Releases](../../releases) and run it. No installer.
+1. Download `FMTAssistant.exe` from [Releases](../../releases) and run it. Installing is optional.
 2. In WSJT-X: **Mode > FreqCal**, WWV frequencies in the FreqCal list, and
    **Settings > Frequencies** calibration intercept and slope both **0**.
 3. In FMT Assistant, **1 Setup & radio**: callsign, the WSJT-X log folder, your
@@ -135,7 +135,7 @@ for the minute-by-minute version. The rest of this README explains each step.
 ## What you need
 
 - **Just `FMTAssistant.exe`.** The whole program is that one file, with its screens
-  built in: there's no installer, no runtime and nothing else to copy. FlexRadio
+  built in: there's no runtime and nothing else to copy. FlexRadio
   control and the voice prompts need nothing extra either.
 - Windows 10 or 11 (64-bit). The app uses Microsoft Edge WebView2, which comes with
   Windows 11 and is installed on almost every Windows 10 PC. If a PC doesn't have
@@ -154,9 +154,12 @@ for the minute-by-minute version. The rest of this README explains each step.
 
 1. Open the **[Releases](../../releases)** page of this repository.
 2. Download **`FMTAssistant.exe`** from the latest release.
-3. Save it anywhere you like, for example `C:\Ham\FMTAssistant\`. There's no
-   installer; it's a single program file.
+3. Save it anywhere you like, for example `C:\Ham\FMTAssistant\`. It's a
+   single program file.
 4. Double-click it to run.
+5. Optional: **About > Install** can copy it to `C:\Program Files\FMTAssistant`
+   (Windows asks for administrator permission; your settings are kept), add it to
+   **VA3MW Tools** in the Start menu, or make a desktop shortcut.
 
 > **Windows SmartScreen.** The program isn't code-signed, so the first time you run
 > it Windows may say *"Windows protected your PC"*. Click **More info**, then
